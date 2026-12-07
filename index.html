@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>RN Play - TVs & Rádios ao Vivo</title>
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -45,7 +46,7 @@
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
       gap: 8px;
     }
 
@@ -80,17 +81,21 @@
       margin-top: 3px;
     }
 
-    /* Player de Rádio Fixo */
+    /* Player de Rádio Fixo no Topo da Seção */
     .radio-box {
+      position: sticky;
+      top: 6px;
+      z-index: 50;
       border: 2px solid #000000;
       border-radius: 6px;
       padding: 10px 12px;
       margin-bottom: 12px;
-      background: #fafafa;
+      background: #ffffff;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.12);
     }
     .radio-title {
       font-size: 0.92rem;
-      font-weight: 700;
+      font-weight: 800;
       margin-bottom: 6px;
     }
     audio {
@@ -176,13 +181,12 @@
 
   <header>
     <h1>RN PLAY • TVS & RÁDIOS</h1>
-    <span class="badge">SINAIS OFICIAIS</span>
+    <span class="badge">PLAYER RÁPIDO</span>
   </header>
 
   <!-- TVS DO RIO GRANDE DO NORTE -->
   <h2>TVs do Rio Grande do Norte</h2>
   <div class="grid" id="mainTvGrid">
-    <!-- Abre no Player Interno (Modal) -->
     <button class="channel-btn" onclick="openTvModal('TV Band RN', 'https://www.band.com.br/noticias/ao-vivo/band-rn')">
       <span>TV Band RN</span>
       <span class="sub">Band • Abre na tela</span>
@@ -193,7 +197,6 @@
       <span class="sub">Portal da Tropical • Abre na tela</span>
     </button>
 
-    <!-- Abre direto em nova aba nos portais oficiais -->
     <a class="channel-link" href="https://globoplay.globo.com/tv-globo/ao-vivo/6120663/" target="_blank" rel="noopener">
       <span>Inter TV Cabugi</span>
       <span class="sub">Globoplay • Natal/RN ↗</span>
@@ -225,46 +228,48 @@
     </a>
   </div>
 
-  <!-- RÁDIOS PRINCIPAIS -->
-  <h2>Rádios Principais (Acesso Direto)</h2>
-  <div class="grid">
-    <a class="channel-link" href="http://play.radios.com.br/128" target="_blank" rel="noopener">
-      <span>96 FM Natal</span>
-      <span class="sub">96.7 FM • Play Radios ↗</span>
-    </a>
-
-    <a class="channel-link" href="https://www.tupi.fm/" target="_blank" rel="noopener">
-      <span>Super Rádio Tupi FM</span>
-      <span class="sub">96.5 FM • Site Oficial ↗</span>
-    </a>
-
-    <a class="channel-link" href="https://fm93.com.br/" target="_blank" rel="noopener">
-      <span>93 FM Fortaleza</span>
-      <span class="sub">93.9 FM • Site Oficial ↗</span>
-    </a>
-
-    <a class="channel-link" href="https://www.radios.com.br/aovivo/radio-jovem-pan-995-fm/8871" target="_blank" rel="noopener">
-      <span>Jovem Pan 99,5 FM</span>
-      <span class="sub">99.5 FM • Radios.com.br ↗</span>
-    </a>
-
-    <a class="channel-link" href="https://www.radios.com.br/aovivo/radio-massa-929-fm/119934" target="_blank" rel="noopener">
-      <span>Massa FM 92,9</span>
-      <span class="sub">92.9 FM • Radios.com.br ↗</span>
-    </a>
-  </div>
-
-  <!-- PLAYER INTEGRADO DE RÁDIOS DO RN -->
-  <h2>Todas as Rádios do RN (Player Integrado)</h2>
+  <!-- PLAYER FIXO DE RÁDIO -->
+  <h2>Player Rápido de Rádio</h2>
   <div class="radio-box">
-    <div class="radio-title" id="radioStatus">Rádio: Selecione uma emissora abaixo para ouvir aqui</div>
-    <audio id="radioAudio" controls></audio>
+    <div class="radio-title" id="radioStatus">Rádio: Toque em qualquer emissora abaixo para ouvir</div>
+    <audio id="radioAudio" controls playsinline></audio>
   </div>
 
-  <input type="text" id="radioSearch" class="search-input" placeholder="Buscar rádio do RN (ex: 96 FM, Natal, Mossoró, Pau dos Ferros)..." oninput="filterRadios()">
+  <!-- RÁDIOS PRINCIPAIS (RN, CE E SP NO PLAYER INTEGRADO) -->
+  <h2>Rádios Principais (1 Toque)</h2>
+  <div class="grid" id="pinnedRadioGrid">
+    <button class="channel-btn" id="pin-96" onclick="playPinned('96 FM Natal', '96 fm natal', 'http://play.radios.com.br/128', this)">
+      <span>96 FM Natal</span>
+      <span class="sub">96.7 FM • Natal/RN</span>
+    </button>
+
+    <button class="channel-btn" id="pin-tupi" onclick="playPinned('Super Rádio Tupi', 'tupi', 'https://www.tupi.fm/', this)">
+      <span>Super Rádio Tupi</span>
+      <span class="sub">96.5 FM • Rio/Nacional</span>
+    </button>
+
+    <button class="channel-btn" id="pin-93" onclick="playPinned('93 FM Fortaleza', '93 fm', 'https://fm93.com.br/', this)">
+      <span>93 FM Fortaleza</span>
+      <span class="sub">93.9 FM • Fortaleza/CE</span>
+    </button>
+
+    <button class="channel-btn" id="pin-jp" onclick="playPinned('Jovem Pan FM', 'jovem pan', 'https://www.radios.com.br/aovivo/radio-jovem-pan-995-fm/8871', this)">
+      <span>Jovem Pan FM</span>
+      <span class="sub">RN / SP • Ao vivo</span>
+    </button>
+
+    <button class="channel-btn" id="pin-massa" onclick="playPinned('Massa FM', 'massa fm', 'https://www.radios.com.br/aovivo/radio-massa-929-fm/119934', this)">
+      <span>Massa FM</span>
+      <span class="sub">92.9 FM • Rede Massa</span>
+    </button>
+  </div>
+
+  <!-- TODAS AS RÁDIOS DO RN & CE -->
+  <h2>Rádios do RN & CE (Player Integrado)</h2>
+  <input type="text" id="radioSearch" class="search-input" placeholder="Buscar rádio (ex: 96 FM, Natal, Mossoró, Fortaleza, Tupi, Jovem Pan)..." oninput="filterRadios()">
 
   <div class="grid" id="radioGrid">
-    <div style="font-size: 0.85rem; padding: 6px;">Carregando rádios do RN...</div>
+    <div style="font-size: 0.85rem; padding: 6px;">Carregando rádios do RN e CE...</div>
   </div>
 
   <!-- MODAL DE TV -->
@@ -280,7 +285,7 @@
   </div>
 
   <footer>
-    RN Play • Acesso direto aos sinais oficiais das emissoras e rádios.
+    RN Play • TVs Oficiais & Player Rápido de Rádios (RN, CE e Nacionais).
   </footer>
 
   <script>
@@ -290,6 +295,7 @@
     const tvIframe = document.getElementById('tvIframe');
     const tvModalTitle = document.getElementById('tvModalTitle');
     const tvExternalLink = document.getElementById('tvExternalLink');
+    let hlsRadio = null;
     let allRadios = [];
 
     function openTvModal(name, url) {
@@ -305,12 +311,84 @@
       tvIframe.src = '';
     }
 
-    async function loadRadiosRN() {
+    function clearAllRadioActive() {
+      document.querySelectorAll('#pinnedRadioGrid .channel-btn, #radioGrid .channel-btn').forEach(b => b.classList.remove('active'));
+    }
+
+    // Toca stream direto no player de áudio (suporta MP3, AAC e M3U8)
+    function startAudioStream(url, name, btn) {
+      clearAllRadioActive();
+      if (btn) btn.classList.add('active');
+
+      if (hlsRadio) {
+        hlsRadio.destroy();
+        hlsRadio = null;
+      }
+
+      radioStatus.textContent = 'Conectando: ' + name + '...';
+
+      if (url.includes('.m3u8') && Hls.isSupported()) {
+        hlsRadio = new Hls();
+        hlsRadio.loadSource(url);
+        hlsRadio.attachMedia(radioAudio);
+        hlsRadio.on(Hls.Events.MANIFEST_PARSED, () => {
+          radioAudio.play().catch(() => {});
+          radioStatus.textContent = 'Ouvindo: ' + name;
+        });
+      } else {
+        radioAudio.src = url;
+        radioAudio.play().then(() => {
+          radioStatus.textContent = 'Ouvindo: ' + name;
+        }).catch(() => {
+          radioStatus.textContent = 'Toque no ▶ do player acima para ouvir: ' + name;
+        });
+      }
+    }
+
+    // Busca o stream direto da rádio principal na API do Radio Browser
+    async function playPinned(displayName, searchTerm, fallbackUrl, btn) {
+      clearAllRadioActive();
+      if (btn) btn.classList.add('active');
+      radioStatus.textContent = 'Buscando sinal ao vivo: ' + displayName + '...';
+
+      // Primeiro tenta achar na lista já carregada
+      const localMatch = allRadios.find(r => r.name.toLowerCase().includes(searchTerm.toLowerCase()));
+      if (localMatch && localMatch.url_resolved) {
+        startAudioStream(localMatch.url_resolved, displayName, btn);
+        return;
+      }
+
+      // Se não estiver no RN/CE (ex: Tupi ou Jovem Pan SP), busca direto no catálogo Brasil
+      try {
+        const res = await fetch(`https://de1.api.radio-browser.info/json/stations/byname/${encodeURIComponent(searchTerm)}?countrycode=BR&hidebroken=true&order=clickcount&reverse=true&limit=5`);
+        const data = await res.json();
+        const found = data.find(st => st.url_resolved);
+        if (found) {
+          startAudioStream(found.url_resolved, `${displayName} (${found.name.trim()})`, btn);
+          return;
+        }
+      } catch (e) {}
+
+      // Caso o stream esteja temporariamente fora do ar, abre o site oficial
+      radioStatus.textContent = 'Abrindo site oficial: ' + displayName;
+      window.open(fallbackUrl, '_blank', 'noopener');
+    }
+
+    // Carrega rádios do RN e do CE juntas
+    async function loadRadiosRNCE() {
       const grid = document.getElementById('radioGrid');
       try {
-        const res = await fetch('https://de1.api.radio-browser.info/json/stations/bystate/Rio%20Grande%20do%20Norte?hidebroken=true&order=clickcount&reverse=true');
-        const data = await res.json();
-        allRadios = data.filter(st => st.url_resolved);
+        const [resRN, resCE] = await Promise.all([
+          fetch('https://de1.api.radio-browser.info/json/stations/bystate/Rio%20Grande%20do%20Norte?hidebroken=true&order=clickcount&reverse=true'),
+          fetch('https://de1.api.radio-browser.info/json/stations/bystate/Ceara?hidebroken=true&order=clickcount&reverse=true')
+        ]);
+        const dataRN = await resRN.json();
+        const dataCE = await resCE.json();
+
+        const listRN = dataRN.filter(st => st.url_resolved).map(st => ({ ...st, uf: 'RN' }));
+        const listCE = dataCE.filter(st => st.url_resolved).map(st => ({ ...st, uf: 'CE' }));
+
+        allRadios = [...listRN, ...listCE];
         renderRadios(allRadios);
       } catch (e) {
         grid.innerHTML = '<div style="font-size:0.85rem;">Não foi possível carregar a lista automática de rádios.</div>';
@@ -328,32 +406,37 @@
         const btn = document.createElement('button');
         btn.className = 'channel-btn';
         const tags = st.tags ? st.tags.split(',').slice(0, 2).join(', ') : 'FM / Web';
-        btn.innerHTML = `<span>${st.name.trim()}</span><span class="sub">${tags}</span>`;
-        btn.onclick = () => playRadio(st.url_resolved, st.name.trim(), btn);
+        btn.innerHTML = `<span>${st.name.trim()}</span><span class="sub">${st.uf} • ${tags}</span>`;
+        btn.onclick = () => startAudioStream(st.url_resolved, `${st.name.trim()} (${st.uf})`, btn);
         grid.appendChild(btn);
       });
     }
 
+    // Filtra na lista RN/CE; se digitar rádio de SP/RJ (ex: Tupi, Bandeirantes, CBN), busca no Brasil todo
+    let searchTimeout = null;
     function filterRadios() {
-      const q = document.getElementById('radioSearch').value.toLowerCase();
+      const q = document.getElementById('radioSearch').value.trim().toLowerCase();
       const filtered = allRadios.filter(r =>
         r.name.toLowerCase().includes(q) || (r.tags && r.tags.toLowerCase().includes(q))
       );
       renderRadios(filtered);
+
+      clearTimeout(searchTimeout);
+      if (q.length >= 3 && filtered.length < 3) {
+        searchTimeout = setTimeout(async () => {
+          try {
+            const res = await fetch(`https://de1.api.radio-browser.info/json/stations/byname/${encodeURIComponent(q)}?countrycode=BR&hidebroken=true&order=clickcount&reverse=true&limit=20`);
+            const extra = await res.json();
+            const extraClean = extra.filter(st => st.url_resolved).map(st => ({ ...st, uf: st.state || 'BR' }));
+            if (extraClean.length > 0) {
+              renderRadios([...filtered, ...extraClean]);
+            }
+          } catch (e) {}
+        }, 400);
+      }
     }
 
-    function playRadio(url, name, btn) {
-      document.querySelectorAll('#radioGrid .channel-btn').forEach(b => b.classList.remove('active'));
-      if (btn) btn.classList.add('active');
-
-      radioStatus.textContent = 'Ouvindo: ' + name;
-      radioAudio.src = url;
-      radioAudio.play().catch(() => {
-        radioStatus.textContent = 'Clique no play acima para iniciar: ' + name;
-      });
-    }
-
-    loadRadiosRN();
+    loadRadiosRNCE();
   </script>
 </body>
 </html>
