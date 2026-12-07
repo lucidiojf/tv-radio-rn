@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TVs e Rádios do RN - Ao Vivo</title>
+  <title>RN Play - TVs & Rádios ao Vivo</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -34,25 +34,6 @@
       border-radius: 4px;
     }
 
-    /* Player de Rádio Fixo */
-    .radio-box {
-      border: 2px solid #000000;
-      border-radius: 6px;
-      padding: 10px 12px;
-      margin-bottom: 16px;
-      background: #fafafa;
-    }
-    .radio-title {
-      font-size: 0.92rem;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-    audio {
-      width: 100%;
-      height: 38px;
-    }
-
-    /* Seções e Grades de Botões */
     h2 {
       font-size: 1.05rem;
       font-weight: 800;
@@ -61,11 +42,13 @@
       padding-bottom: 4px;
       margin: 18px 0 10px 0;
     }
+
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
       gap: 8px;
     }
+
     button.channel-btn, a.channel-link {
       appearance: none;
       background: #ffffff;
@@ -96,16 +79,89 @@
       opacity: 0.85;
       margin-top: 3px;
     }
+
+    /* Player de Rádio Fixo */
+    .radio-box {
+      border: 2px solid #000000;
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      background: #fafafa;
+    }
+    .radio-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    audio {
+      width: 100%;
+      height: 38px;
+    }
+
     .search-input {
       width: 100%;
       padding: 9px 12px;
       font-size: 0.95rem;
       border: 1.5px solid #000000;
       border-radius: 6px;
-      margin-bottom: 10px;
+      margin: 12px 0 10px 0;
       color: #000000;
       background: #ffffff;
     }
+
+    /* Modal Interno para TVs que aceitam Embed (Band RN, Tropical, TCM) */
+    .tv-modal {
+      position: fixed;
+      inset: 0;
+      background: #000000;
+      z-index: 999;
+      display: none;
+      flex-direction: column;
+    }
+    .tv-modal.open {
+      display: flex;
+    }
+    .tv-modal-header {
+      background: #ffffff;
+      color: #000000;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #000000;
+      gap: 8px;
+    }
+    .tv-modal-header strong {
+      font-size: 1rem;
+      font-weight: 800;
+    }
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+    }
+    .btn-modal {
+      background: #ffffff;
+      color: #000000;
+      border: 1.5px solid #000000;
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn-modal.close {
+      background: #000000;
+      color: #ffffff;
+    }
+    iframe#tvIframe {
+      flex: 1;
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: #000000;
+    }
+
     footer {
       margin-top: 24px;
       padding-top: 10px;
@@ -119,36 +175,38 @@
 <body>
 
   <header>
-    <h1>TVs & RÁDIOS DO RN</h1>
-    <span class="badge">PORTAIS OFICIAIS</span>
+    <h1>RN PLAY • TVS & RÁDIOS</h1>
+    <span class="badge">SINAIS OFICIAIS</span>
   </header>
 
-  <!-- CANAIS DE TV DO RN (PÁGINAS OFICIAIS AO VIVO) -->
-  <h2>TVs do Rio Grande do Norte (Sites Oficiais)</h2>
+  <!-- TVS DO RIO GRANDE DO NORTE -->
+  <h2>TVs do Rio Grande do Norte</h2>
   <div class="grid" id="mainTvGrid">
-    <a class="channel-link" href="https://globoplay.globo.com/agora-na-tv/" target="_blank" rel="noopener">
-      <span>Inter TV Cabugi (Globo)</span>
-      <span class="sub">Globoplay • Sinal local RN ↗</span>
-    </a>
+    <!-- Abre no Player Interno (Modal) igual ao seu HTML original -->
+    <button class="channel-btn" onclick="openTvModal('TV Band RN', 'https://www.band.com.br/noticias/ao-vivo/band-rn')">
+      <span>TV Band RN</span>
+      <span class="sub">Band • Abre na tela</span>
+    </button>
 
-    <a class="channel-link" href="https://portaldatropical.com.br/aovivo" target="_blank" rel="noopener">
+    <button class="channel-btn" onclick="openTvModal('TV Tropical (Record)', 'https://portaldatropical.com.br/aovivo')">
       <span>TV Tropical (Record)</span>
-      <span class="sub">Portal da Tropical • Ao vivo ↗</span>
+      <span class="sub">Portal da Tropical • Abre na tela</span>
+    </button>
+
+    <button class="channel-btn" onclick="openTvModal('TCM Mossoró', 'https://www.tcmplay.tv.br/')">
+      <span>TCM Mossoró</span>
+      <span class="sub">TCM Play • Abre na tela</span>
+    </button>
+
+    <!-- Abre direto em nova aba (sites que bloqueiam iframe) -->
+    <a class="channel-link" href="https://globoplay.globo.com/tv-globo/ao-vivo/6120663/" target="_blank" rel="noopener">
+      <span>Inter TV Cabugi</span>
+      <span class="sub">Globoplay • Natal/RN ↗</span>
     </a>
 
-    <a class="channel-link" href="https://pontanegranews.com.br/tv-ponta-negra" target="_blank" rel="noopener">
+    <a class="channel-link" href="https://pontanegranews.com.br/ao-vivo/" target="_blank" rel="noopener">
       <span>TV Ponta Negra (SBT)</span>
       <span class="sub">Ponta Negra News • Oficial ↗</span>
-    </a>
-
-    <a class="channel-link" href="https://www.band.com.br/ao-vivo" target="_blank" rel="noopener">
-      <span>Band RN / Band</span>
-      <span class="sub">Portal Band • Ao vivo ↗</span>
-    </a>
-
-    <a class="channel-link" href="https://tcmnoticia.com.br/ao-vivo/" target="_blank" rel="noopener">
-      <span>TCM 10 HD (Mossoró)</span>
-      <span class="sub">TCM Notícia • Ao vivo ↗</span>
     </a>
 
     <a class="channel-link" href="https://tvuniaonatal.com.br/" target="_blank" rel="noopener">
@@ -167,27 +225,85 @@
     </a>
   </div>
 
-  <!-- PLAYER DE RÁDIO -->
-  <h2>Rádios do Rio Grande do Norte</h2>
+  <!-- RÁDIOS PRINCIPAIS (LINKS DO SEU HTML) -->
+  <h2>Rádios Principais (Acesso Direto)</h2>
+  <div class="grid">
+    <a class="channel-link" href="http://play.radios.com.br/128" target="_blank" rel="noopener">
+      <span>96 FM Natal</span>
+      <span class="sub">96.7 FM • Play Radios ↗</span>
+    </a>
+
+    <a class="channel-link" href="https://www.tupi.fm/" target="_blank" rel="noopener">
+      <span>Super Rádio Tupi FM</span>
+      <span class="sub">96.5 FM • Site Oficial ↗</span>
+    </a>
+
+    <a class="channel-link" href="https://fm93.com.br/" target="_blank" rel="noopener">
+      <span>93 FM Fortaleza</span>
+      <span class="sub">93.9 FM • Site Oficial ↗</span>
+    </a>
+
+    <a class="channel-link" href="https://www.radios.com.br/aovivo/radio-jovem-pan-995-fm/8871" target="_blank" rel="noopener">
+      <span>Jovem Pan 99,5 FM</span>
+      <span class="sub">99.5 FM • Radios.com.br ↗</span>
+    </a>
+
+    <a class="channel-link" href="https://www.radios.com.br/aovivo/radio-massa-929-fm/119934" target="_blank" rel="noopener">
+      <span>Massa FM 92,9</span>
+      <span class="sub">92.9 FM • Radios.com.br ↗</span>
+    </a>
+  </div>
+
+  <!-- PLAYER INTEGRADO DE RÁDIOS DO RN -->
+  <h2>Todas as Rádios do RN (Player Integrado)</h2>
   <div class="radio-box">
-    <div class="radio-title" id="radioStatus">Rádio: Selecione uma emissora abaixo</div>
+    <div class="radio-title" id="radioStatus">Rádio: Selecione uma emissora abaixo para ouvir aqui</div>
     <audio id="radioAudio" controls></audio>
   </div>
 
-  <input type="text" id="radioSearch" class="search-input" placeholder="Buscar rádio do RN (ex: 96 FM, Jovem Pan, Natal, Mossoró, Pau dos Ferros)..." oninput="filterRadios()">
+  <input type="text" id="radioSearch" class="search-input" placeholder="Buscar rádio do RN (ex: 96 FM, Natal, Mossoró, Pau dos Ferros)..." oninput="filterRadios()">
 
   <div class="grid" id="radioGrid">
     <div style="font-size: 0.85rem; padding: 6px;">Carregando rádios do RN...</div>
   </div>
 
+  <!-- MODAL DE TV -->
+  <div class="tv-modal" id="tvModal">
+    <div class="tv-modal-header">
+      <strong id="tvModalTitle">Canal</strong>
+      <div class="modal-actions">
+        <a id="tvExternalLink" href="#" target="_blank" rel="noopener" class="btn-modal">Abrir Site ↗</a>
+        <button class="btn-modal close" onclick="closeTvModal()">✕ Fechar</button>
+      </div>
+    </div>
+    <iframe id="tvIframe" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe>
+  </div>
+
   <footer>
-    Acesso direto aos portais oficiais das TVs do RN & Rádios via Radio Browser.
+    RN Play • Acesso direto aos sinais oficiais das emissoras e rádios.
   </footer>
 
   <script>
     const radioAudio = document.getElementById('radioAudio');
     const radioStatus = document.getElementById('radioStatus');
+    const tvModal = document.getElementById('tvModal');
+    const tvIframe = document.getElementById('tvIframe');
+    const tvModalTitle = document.getElementById('tvModalTitle');
+    const tvExternalLink = document.getElementById('tvExternalLink');
     let allRadios = [];
+
+    function openTvModal(name, url) {
+      radioAudio.pause();
+      tvModalTitle.textContent = name;
+      tvExternalLink.href = url;
+      tvIframe.src = url;
+      tvModal.classList.add('open');
+    }
+
+    function closeTvModal() {
+      tvModal.classList.remove('open');
+      tvIframe.src = '';
+    }
 
     async function loadRadiosRN() {
       const grid = document.getElementById('radioGrid');
