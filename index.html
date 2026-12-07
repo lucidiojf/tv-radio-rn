@@ -109,7 +109,7 @@
       background: #ffffff;
     }
 
-    /* Modal Interno para TVs que aceitam Embed (Band RN, Tropical, TCM) */
+    /* Modal Interno para Band RN e Tropical */
     .tv-modal {
       position: fixed;
       inset: 0;
@@ -182,7 +182,7 @@
   <!-- TVS DO RIO GRANDE DO NORTE -->
   <h2>TVs do Rio Grande do Norte</h2>
   <div class="grid" id="mainTvGrid">
-    <!-- Abre no Player Interno (Modal) igual ao seu HTML original -->
+    <!-- Abre no Player Interno (Modal) -->
     <button class="channel-btn" onclick="openTvModal('TV Band RN', 'https://www.band.com.br/noticias/ao-vivo/band-rn')">
       <span>TV Band RN</span>
       <span class="sub">Band • Abre na tela</span>
@@ -193,12 +193,7 @@
       <span class="sub">Portal da Tropical • Abre na tela</span>
     </button>
 
-    <button class="channel-btn" onclick="openTvModal('TCM Mossoró', 'https://www.tcmplay.tv.br/')">
-      <span>TCM Mossoró</span>
-      <span class="sub">TCM Play • Abre na tela</span>
-    </button>
-
-    <!-- Abre direto em nova aba (sites que bloqueiam iframe) -->
+    <!-- Abre direto em nova aba nos portais oficiais -->
     <a class="channel-link" href="https://globoplay.globo.com/tv-globo/ao-vivo/6120663/" target="_blank" rel="noopener">
       <span>Inter TV Cabugi</span>
       <span class="sub">Globoplay • Natal/RN ↗</span>
@@ -209,23 +204,28 @@
       <span class="sub">Ponta Negra News • Oficial ↗</span>
     </a>
 
-    <a class="channel-link" href="https://tvuniaonatal.com.br/" target="_blank" rel="noopener">
+    <a class="channel-link" href="https://www.tcm10.com.br/" target="_blank" rel="noopener">
+      <span>TCM 10 Play (Mossoró)</span>
+      <span class="sub">TCM10 Play • Ao vivo ↗</span>
+    </a>
+
+    <a class="channel-link" href="https://www.uniaoplus.com/" target="_blank" rel="noopener">
       <span>TV União Natal</span>
-      <span class="sub">Portal TV União • Oficial ↗</span>
+      <span class="sub">União Plus • Ao vivo ↗</span>
+    </a>
+
+    <a class="channel-link" href="https://tvu.ufrn.br/" target="_blank" rel="noopener">
+      <span>TV Universitária (TVU RN)</span>
+      <span class="sub">Portal TVU UFRN • Ao vivo ↗</span>
     </a>
 
     <a class="channel-link" href="https://www.al.rn.leg.br/tvs" target="_blank" rel="noopener">
       <span>TV Assembleia RN</span>
       <span class="sub">Portal ALRN • Oficial ↗</span>
     </a>
-
-    <a class="channel-link" href="https://tvu.ufrn.br/" target="_blank" rel="noopener">
-      <span>TVU RN (UFRN)</span>
-      <span class="sub">Portal TVU • Oficial ↗</span>
-    </a>
   </div>
 
-  <!-- RÁDIOS PRINCIPAIS (LINKS DO SEU HTML) -->
+  <!-- RÁDIOS PRINCIPAIS -->
   <h2>Rádios Principais (Acesso Direto)</h2>
   <div class="grid">
     <a class="channel-link" href="http://play.radios.com.br/128" target="_blank" rel="noopener">
