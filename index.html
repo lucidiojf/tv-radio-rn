@@ -4,7 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TVs e Rádios do RN - Ao Vivo</title>
-  <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -35,60 +34,16 @@
       border-radius: 4px;
     }
 
-    /* Área do Player Principal (Vídeo) */
-    .player-container {
-      width: 100%;
-      background: #000000;
-      border: 2px solid #000000;
-      border-radius: 6px;
-      overflow: hidden;
-      margin-bottom: 12px;
-      position: relative;
-      aspect-ratio: 16 / 9;
-    }
-    video, iframe {
-      width: 100%;
-      height: 100%;
-      border: none;
-      display: block;
-    }
-    .player-placeholder {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      color: #ffffff;
-      text-align: center;
-      padding: 20px;
-      font-size: 1rem;
-    }
-    .status-bar {
-      background: #f2f2f2;
-      border: 1.5px solid #000000;
-      border-radius: 6px;
-      padding: 8px 12px;
-      margin-bottom: 16px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
     /* Player de Rádio Fixo */
     .radio-box {
       border: 2px solid #000000;
       border-radius: 6px;
       padding: 10px 12px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       background: #fafafa;
     }
     .radio-title {
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       font-weight: 700;
       margin-bottom: 6px;
     }
@@ -108,7 +63,7 @@
     }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
       gap: 8px;
     }
     button.channel-btn, a.channel-link {
@@ -117,8 +72,8 @@
       color: #000000;
       border: 1.5px solid #000000;
       border-radius: 6px;
-      padding: 10px 10px;
-      font-size: 0.9rem;
+      padding: 11px 12px;
+      font-size: 0.92rem;
       font-weight: 700;
       text-align: left;
       cursor: pointer;
@@ -136,9 +91,9 @@
       color: #ffffff;
     }
     .sub {
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       font-weight: 500;
-      opacity: 0.8;
+      opacity: 0.85;
       margin-top: 3px;
     }
     .search-input {
@@ -151,7 +106,6 @@
       color: #000000;
       background: #ffffff;
     }
-    .hidden { display: none !important; }
     footer {
       margin-top: 24px;
       padding-top: 10px;
@@ -166,61 +120,51 @@
 
   <header>
     <h1>TVs & RÁDIOS DO RN</h1>
-    <span class="badge">SINAL ABERTO / OFICIAL</span>
+    <span class="badge">PORTAIS OFICIAIS</span>
   </header>
 
-  <!-- PLAYER DE VÍDEO -->
-  <div class="player-container" id="videoBox">
-    <div class="player-placeholder" id="placeholder">
-      Selecione uma emissora de TV abaixo para iniciar a transmissão ao vivo.
-    </div>
-    <video id="hlsVideo" class="hidden" controls playsinline></video>
-    <iframe id="ytFrame" class="hidden" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
-  </div>
-
-  <div class="status-bar">
-    <span id="nowPlaying">Nenhuma TV selecionada</span>
-    <button id="stopVideoBtn" class="hidden" onclick="stopVideo()" style="padding: 4px 10px; border: 1.5px solid #000; background: #fff; font-weight: 700; border-radius: 4px; cursor: pointer;">Parar TV</button>
-  </div>
-
-  <!-- CANAIS PRINCIPAIS DO RN -->
-  <h2>Emissoras do Rio Grande do Norte</h2>
+  <!-- CANAIS DE TV DO RN (PÁGINAS OFICIAIS AO VIVO) -->
+  <h2>TVs do Rio Grande do Norte (Sites Oficiais)</h2>
   <div class="grid" id="mainTvGrid">
-    <!-- TV Tropical (Record Natal) via Canal Oficial YouTube -->
-    <button class="channel-btn" onclick="playYouTube('UCnfnOfxF22223344', 'TV Tropical (Record Natal)', this, 'https://www.youtube.com/embed/live_stream?channel=UC9S-2slv_358_78-t1y_i2g&autoplay=1')">
-      <span>TV Tropical (Record)</span>
-      <span class="sub">Ao vivo • Oficial YouTube</span>
-    </button>
-
-    <!-- Link direto para o canal ao vivo da TV Tropical caso o embed esteja restrito -->
-    <a class="channel-link" href="https://www.youtube.com/@TVTropicalRN/live" target="_blank" rel="noopener">
-      <span>TV Tropical (Abrir App)</span>
-      <span class="sub">Direto no YouTube ↗</span>
-    </a>
-
-    <!-- TV Ponta Negra (SBT Natal) -->
-    <a class="channel-link" href="https://www.youtube.com/@TVPontaNegraRN/live" target="_blank" rel="noopener">
-      <span>TV Ponta Negra (SBT)</span>
-      <span class="sub">Ao vivo • Oficial YouTube ↗</span>
-    </a>
-
-    <!-- Band RN -->
-    <a class="channel-link" href="https://www.youtube.com/@BandRN/live" target="_blank" rel="noopener">
-      <span>Band RN</span>
-      <span class="sub">Ao vivo • Oficial YouTube ↗</span>
-    </a>
-
-    <!-- Inter TV Cabugi / Costa Branca (Globo) -->
     <a class="channel-link" href="https://globoplay.globo.com/agora-na-tv/" target="_blank" rel="noopener">
       <span>Inter TV Cabugi (Globo)</span>
-      <span class="sub">Grátis no Globoplay (GPS RN) ↗</span>
+      <span class="sub">Globoplay • Sinal local RN ↗</span>
     </a>
-  </div>
 
-  <!-- CANAIS ABERTOS M3U (IPTV-ORG RN) -->
-  <h2>Canais Abertos M3U (Direto no Player)</h2>
-  <div class="grid" id="m3uTvGrid">
-    <div style="font-size: 0.85rem; padding: 6px;">Carregando lista aberta do RN (br-rn.m3u)...</div>
+    <a class="channel-link" href="https://portaldatropical.com.br/aovivo" target="_blank" rel="noopener">
+      <span>TV Tropical (Record)</span>
+      <span class="sub">Portal da Tropical • Ao vivo ↗</span>
+    </a>
+
+    <a class="channel-link" href="https://pontanegranews.com.br/tv-ponta-negra" target="_blank" rel="noopener">
+      <span>TV Ponta Negra (SBT)</span>
+      <span class="sub">Ponta Negra News • Oficial ↗</span>
+    </a>
+
+    <a class="channel-link" href="https://www.band.com.br/ao-vivo" target="_blank" rel="noopener">
+      <span>Band RN / Band</span>
+      <span class="sub">Portal Band • Ao vivo ↗</span>
+    </a>
+
+    <a class="channel-link" href="https://tcmnoticia.com.br/ao-vivo/" target="_blank" rel="noopener">
+      <span>TCM 10 HD (Mossoró)</span>
+      <span class="sub">TCM Notícia • Ao vivo ↗</span>
+    </a>
+
+    <a class="channel-link" href="https://tvuniaonatal.com.br/" target="_blank" rel="noopener">
+      <span>TV União Natal</span>
+      <span class="sub">Portal TV União • Oficial ↗</span>
+    </a>
+
+    <a class="channel-link" href="https://www.al.rn.leg.br/tvs" target="_blank" rel="noopener">
+      <span>TV Assembleia RN</span>
+      <span class="sub">Portal ALRN • Oficial ↗</span>
+    </a>
+
+    <a class="channel-link" href="https://tvu.ufrn.br/" target="_blank" rel="noopener">
+      <span>TVU RN (UFRN)</span>
+      <span class="sub">Portal TVU • Oficial ↗</span>
+    </a>
   </div>
 
   <!-- PLAYER DE RÁDIO -->
@@ -237,123 +181,14 @@
   </div>
 
   <footer>
-    Painel pessoal de acesso rápido • Streams públicos IPTV-org & Radio Browser + Canais Oficiais.
+    Acesso direto aos portais oficiais das TVs do RN & Rádios via Radio Browser.
   </footer>
 
   <script>
-    const videoEl = document.getElementById('hlsVideo');
-    const iframeEl = document.getElementById('ytFrame');
-    const placeholderEl = document.getElementById('placeholder');
-    const nowPlayingEl = document.getElementById('nowPlaying');
-    const stopVideoBtn = document.getElementById('stopVideoBtn');
     const radioAudio = document.getElementById('radioAudio');
     const radioStatus = document.getElementById('radioStatus');
-    let hlsInstance = null;
     let allRadios = [];
 
-    function clearActiveTvButtons() {
-      document.querySelectorAll('#mainTvGrid .channel-btn, #m3uTvGrid .channel-btn').forEach(b => b.classList.remove('active'));
-    }
-
-    function stopVideo() {
-      if (hlsInstance) {
-        hlsInstance.destroy();
-        hlsInstance = null;
-      }
-      videoEl.pause();
-      videoEl.removeAttribute('src');
-      videoEl.classList.add('hidden');
-      iframeEl.src = '';
-      iframeEl.classList.add('hidden');
-      placeholderEl.classList.remove('hidden');
-      nowPlayingEl.textContent = 'Nenhuma TV selecionada';
-      stopVideoBtn.classList.add('hidden');
-      clearActiveTvButtons();
-    }
-
-    function playYouTube(id, name, btn, customUrl) {
-      stopVideo();
-      radioAudio.pause(); // Pausa rádio se iniciar TV
-      clearActiveTvButtons();
-      if (btn) btn.classList.add('active');
-
-      placeholderEl.classList.add('hidden');
-      iframeEl.classList.remove('hidden');
-      iframeEl.src = customUrl;
-      nowPlayingEl.textContent = 'Assistindo: ' + name;
-      stopVideoBtn.classList.remove('hidden');
-    }
-
-    function playHLS(url, name, btn) {
-      stopVideo();
-      radioAudio.pause(); // Pausa rádio se iniciar TV
-      clearActiveTvButtons();
-      if (btn) btn.classList.add('active');
-
-      placeholderEl.classList.add('hidden');
-      videoEl.classList.remove('hidden');
-      nowPlayingEl.textContent = 'Carregando: ' + name + '...';
-      stopVideoBtn.classList.remove('hidden');
-
-      if (Hls.isSupported()) {
-        hlsInstance = new Hls();
-        hlsInstance.loadSource(url);
-        hlsInstance.attachMedia(videoEl);
-        hlsInstance.on(Hls.Events.MANIFEST_PARSED, function () {
-          videoEl.play().catch(() => {});
-          nowPlayingEl.textContent = 'Assistindo: ' + name;
-        });
-        hlsInstance.on(Hls.Events.ERROR, function (event, data) {
-          if (data.fatal) {
-            nowPlayingEl.textContent = 'Sinal indisponível no momento: ' + name;
-          }
-        });
-      } else if (videoEl.canPlayType('application/vnd.apple.mpegurl')) {
-        videoEl.src = url;
-        videoEl.play().catch(() => {});
-        nowPlayingEl.textContent = 'Assistindo: ' + name;
-      }
-    }
-
-    // 1. Carrega automaticamente a lista oficial br-rn.m3u do IPTV-org
-    async function loadIptvOrgRN() {
-      const grid = document.getElementById('m3uTvGrid');
-      try {
-        const res = await fetch('https://iptv-org.github.io/iptv/subdivisions/br-rn.m3u');
-        const text = await res.text();
-        const lines = text.split('\n');
-        const channels = [];
-        let currentName = '';
-
-        for (let line of lines) {
-          line = line.trim();
-          if (line.startsWith('#EXTINF:')) {
-            const commaIdx = line.lastIndexOf(',');
-            currentName = commaIdx !== -1 ? line.substring(commaIdx + 1).trim() : 'Canal RN';
-          } else if (line.startsWith('http')) {
-            channels.push({ name: currentName, url: line });
-          }
-        }
-
-        if (channels.length === 0) {
-          grid.innerHTML = '<div style="font-size:0.85rem;">Nenhum canal ativo retornado na lista M3U no momento.</div>';
-          return;
-        }
-
-        grid.innerHTML = '';
-        channels.forEach(ch => {
-          const btn = document.createElement('button');
-          btn.className = 'channel-btn';
-          btn.innerHTML = `<span>${ch.name}</span><span class="sub">Stream HLS (.m3u8)</span>`;
-          btn.onclick = () => playHLS(ch.url, ch.name, btn);
-          grid.appendChild(btn);
-        });
-      } catch (e) {
-        grid.innerHTML = '<div style="font-size:0.85rem;">Erro ao carregar lista M3U aberta. Verifique a conexão.</div>';
-      }
-    }
-
-    // 2. Carrega automaticamente as rádios do Rio Grande do Norte via Radio Browser API
     async function loadRadiosRN() {
       const grid = document.getElementById('radioGrid');
       try {
@@ -392,7 +227,6 @@
     }
 
     function playRadio(url, name, btn) {
-      stopVideo(); // Pausa vídeo se iniciar rádio
       document.querySelectorAll('#radioGrid .channel-btn').forEach(b => b.classList.remove('active'));
       if (btn) btn.classList.add('active');
 
@@ -403,8 +237,6 @@
       });
     }
 
-    // Inicializa listas ao abrir a página
-    loadIptvOrgRN();
     loadRadiosRN();
   </script>
 </body>
