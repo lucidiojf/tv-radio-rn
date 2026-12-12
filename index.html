@@ -253,9 +253,9 @@
       <span class="sub">92.9 FM • Toca aqui</span>
     </button>
 
-    <a class="channel-link" href="https://www.tupi.fm/" target="_blank" rel="noopener" onclick="stopAudioForExternal('Super Rádio Tupi')">
+    <a class="channel-link" href="https://www.radios.com.br/aovivo/super-radio-tupi-965-fm/14215" target="_blank" rel="noopener" onclick="stopAudioForExternal('Super Rádio Tupi 96.5 FM')">
       <span>Super Rádio Tupi</span>
-      <span class="sub">96.5 FM • Site Oficial ↗</span>
+      <span class="sub">96.5 FM • RadiosNet ↗</span>
     </a>
 
     <a class="channel-link" href="https://www.radios.com.br/aovivo/radio-jovem-pan-995-fm/8871" target="_blank" rel="noopener" onclick="stopAudioForExternal('Jovem Pan Natal 99,5')">
@@ -285,7 +285,7 @@
   </div>
 
   <footer>
-    RN Play • TVs Oficiais & Rádios (Player Rápido + Oficiais).
+    RN Play • TVs Oficiais & Rádios (Player Rápido + RadiosNet).
   </footer>
 
   <script>
@@ -318,7 +318,7 @@
     function stopAudioForExternal(name) {
       radioAudio.pause();
       clearAllRadioActive();
-      radioStatus.textContent = 'Abrindo site oficial: ' + name;
+      radioStatus.textContent = 'Abrindo no RadiosNet: ' + name;
     }
 
     function startAudioStream(url, name, btn) {
